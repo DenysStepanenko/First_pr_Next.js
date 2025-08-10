@@ -1,17 +1,18 @@
-// notes/page.tsx
+// app/notes/error.tsx
 
-import { getNotes } from "@/lib/api";
-import NoteList from "@/components/NoteList/NoteList";
+'use client';
 
-const Notes = async () => {
-  const response = await getNotes();
+type Props = {
+  error: Error;
+};
 
+const Error = ({ error }: Props) => {
   return (
-    <section>
-      <h1>Notes List</h1>
-      {response?.notes?.length > 0 && <NoteList notes={response.notes} />}
-    </section>
+    <div>
+      <h2>Помилка при завантаженні</h2>
+      <p>{error.message}</p>
+    </div>
   );
 }
 
-export default Notes;
+export default Error;
